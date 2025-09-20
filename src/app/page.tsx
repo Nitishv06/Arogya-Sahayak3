@@ -1,3 +1,4 @@
+
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -7,13 +8,13 @@ export default function Home() {
     <div className="flex flex-col min-h-screen">
       <header className="p-4 flex justify-between items-center">
         <Link href="/">
-          <Image
-            src="/ShakaLogo.png"
-            alt="Arogya Sahayak Logo"
-            width={120}
-            height={30}
-            data-ai-hint="logo lettering"
-          />
+            <Image
+                src="/ShakaLogo.png"
+                alt="Arogya Sahayak Logo"
+                width={120}
+                height={30}
+                data-ai-hint="logo lettering"
+            />
         </Link>
         <nav>
           <Button asChild variant="ghost">
