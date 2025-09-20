@@ -6,16 +6,13 @@ export default function Home() {
   return (
     <div className="flex flex-col min-h-screen">
       <header className="p-4 flex justify-between items-center">
-        <Link href="/">
-          <Image
-            src="https://storage.googleapis.com/aifirebase-1.appspot.com/images/arogya-sahayak-logo.png"
-            alt="Arogya Sahayak Logo"
-            width={180}
-            height={40}
-            priority
-            data-ai-hint="logo lettering"
-          />
-        </Link>
+        <Image
+          src="https://storage.googleapis.com/aifirebase-1.appspot.com/images/arogya-sahayak-logo.png"
+          alt="Arogya Sahayak Logo"
+          width={180}
+          height={40}
+          data-ai-hint="logo lettering"
+        />
         <nav>
           <Button asChild variant="ghost">
             <Link href="/login">Login</Link>
