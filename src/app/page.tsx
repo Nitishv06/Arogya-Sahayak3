@@ -8,14 +8,12 @@ export default function Home() {
       <header className="p-4 flex justify-between items-center">
         <div className="flex items-center gap-2">
           <Image
-            src="https://picsum.photos/seed/logo/40/40"
+            src="https://picsum.photos/seed/main-logo/180/40"
             alt="Arogya Sahayak Logo"
-            width={40}
+            width={180}
             height={40}
-            className="rounded-full"
-            data-ai-hint="logo"
+            data-ai-hint="logo lettering"
           />
-          <span className="text-xl font-bold text-primary">Arogya Sahayak</span>
         </div>
         <nav>
           <Button asChild variant="ghost">
