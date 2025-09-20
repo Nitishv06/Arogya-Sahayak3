@@ -11,8 +11,8 @@ export default function Home() {
           <Image
             src={ShakaLogo}
             alt="Arogya Sahayak Logo"
-            width={180}
-            height={40}
+            width={120}
+            height={30}
             data-ai-hint="logo lettering"
             priority
           />
