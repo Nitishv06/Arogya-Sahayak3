@@ -8,7 +8,7 @@ export default function Home() {
       <header className="p-4 flex justify-between items-center">
         <div className="flex items-center gap-2">
           <Image
-            src="https://picsum.photos/seed/main-logo/180/40"
+            src="https://storage.googleapis.com/aifirebase-1.appspot.com/images/arogya-sahayak-logo.png"
             alt="Arogya Sahayak Logo"
             width={180}
             height={40}
