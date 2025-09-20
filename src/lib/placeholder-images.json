@@ -1,3 +1,10 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "logo",
+      "description": "Logo for Arogya Sahayak",
+      "imageUrl": "https://picsum.photos/seed/logo/40/40",
+      "imageHint": "logo"
+    }
+  ]
 }

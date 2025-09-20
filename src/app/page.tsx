@@ -1,5 +1,4 @@
 import { Button } from '@/components/ui/button';
-import { AppLogo } from '@/components/icons';
 import Link from 'next/link';
 import Image from 'next/image';
 
@@ -8,7 +7,14 @@ export default function Home() {
     <div className="flex flex-col min-h-screen">
       <header className="p-4 flex justify-between items-center">
         <div className="flex items-center gap-2">
-          <AppLogo className="h-8 w-8 text-primary" />
+          <Image
+            src="https://picsum.photos/seed/logo/40/40"
+            alt="Arogya Sahayak Logo"
+            width={40}
+            height={40}
+            className="rounded-full"
+            data-ai-hint="logo"
+          />
           <span className="text-xl font-bold text-primary">Arogya Sahayak</span>
         </div>
         <nav>
