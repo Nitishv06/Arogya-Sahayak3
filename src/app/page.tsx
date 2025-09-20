@@ -1,6 +1,7 @@
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import Image from 'next/image';
+import ShakaLogo from './ShakaLogo.png';
 
 export default function Home() {
   return (
@@ -8,7 +9,7 @@ export default function Home() {
       <header className="p-4 flex justify-between items-center">
         <Link href="/">
           <Image
-            src="/ShakaLogo.png"
+            src={ShakaLogo}
             alt="Arogya Sahayak Logo"
             width={180}
             height={40}
