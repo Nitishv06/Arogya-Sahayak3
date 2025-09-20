@@ -7,13 +7,14 @@ export default function Home() {
     <div className="flex flex-col min-h-screen">
       <header className="p-4 flex justify-between items-center">
         <Link href="/">
-            <Image
-              src="https://picsum.photos/seed/logo/180/40"
-              alt="Arogya Sahayak Logo"
-              width={180}
-              height={40}
-              data-ai-hint="logo lettering"
-            />
+          <Image
+            src="/ShakaLogo.png"
+            alt="Arogya Sahayak Logo"
+            width={180}
+            height={40}
+            data-ai-hint="logo lettering"
+            priority
+          />
         </Link>
         <nav>
           <Button asChild variant="ghost">
