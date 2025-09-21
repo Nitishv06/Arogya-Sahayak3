@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
+import { AiVoiceAssistant } from '@/components/ai-voice-assistant';
 
 export const metadata: Metadata = {
   title: 'Arogya Sahayak',
@@ -22,6 +23,7 @@ export default function RootLayout({
       <body className="font-body antialiased">
         {children}
         <Toaster />
+        <AiVoiceAssistant />
       </body>
     </html>
   );

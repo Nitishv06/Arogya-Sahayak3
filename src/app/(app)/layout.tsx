@@ -1,6 +1,5 @@
 import { AppHeader } from '@/components/layout/header';
 import { AppSidebar } from '@/components/layout/sidebar';
-import { AiVoiceAssistant } from '@/components/ai-voice-assistant';
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -12,7 +11,6 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           {children}
         </main>
       </div>
-      <AiVoiceAssistant />
     </div>
   );
 }
