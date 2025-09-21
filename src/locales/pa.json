@@ -1,0 +1,25 @@
+
+{
+    "login": "ਲਾਗਇਨ ਕਰੋ",
+    "signup": "ਸਾਈਨ ਅੱਪ ਕਰੋ",
+    "getStarted": "ਸ਼ੁਰੂ ਕਰੋ",
+    "logoAlt": "ਆਰੋਗਿਆ ਸਹਾਇਕ ਲੋਗੋ",
+    "heroTitle": "ਤੁਹਾਡਾ ਸਿਹਤ ਸਾਥੀ, ਹਮੇਸ਼ਾ",
+    "heroSubtitle": "ਸਿਹਤ ਸੰਭਾਲ ਸੇਵਾਵਾਂ ਤੱਕ ਪਹੁੰਚ ਕਰੋ, ਡਾਕਟਰਾਂ ਨਾਲ ਜੁੜੋ, ਅਤੇ ਆਪਣੇ ਸਿਹਤ ਰਿਕਾਰਡਾਂ ਦਾ ਪ੍ਰਬੰਧਨ ਕਰੋ, ਘੱਟ-ਕਨੈਕਟੀਵਿਟੀ ਵਾਲੇ ਖੇਤਰਾਂ ਵਿੱਚ ਵੀ।",
+    "heroImageAlt": "ਮਰੀਜ਼ ਨਾਲ ਮੁਸਕਰਾਉਂਦੇ ਹੋਏ ਡਾਕਟਰ",
+    "footerText": "ਆਰੋਗਿਆ ਸਹਾਇਕ। ਸਾਰੇ ਹੱਕ ਰਾਖਵੇਂ ਹਨ।",
+    "dashboardWelcome": "ਜੀ ਆਇਆਂ ਨੂੰ, ਉਪਭੋਗਤਾ!",
+    "dashboardGreeting": "ਆਰੋਗਿਆ ਸਹਾਇਕ ਅੱਜ ਤੁਹਾਡੀ ਕਿਵੇਂ ਮਦਦ ਕਰ ਸਕਦਾ ਹੈ?",
+    "featureSymptomCheckerTitle": "AI ਲੱਛਣ ਜਾਂਚਕਰਤਾ",
+    "featureSymptomCheckerDescription": "ਇੱਕ AI-ਸੰਚਾਲਿਤ ਮੁਢਲੀ ਵਿਸ਼ਲੇਸ਼ਣ ਪ੍ਰਾਪਤ ਕਰੋ।",
+    "featureConsultDoctorTitle": "ਇੱਕ ਡਾਕਟਰ ਨਾਲ ਸਲਾਹ ਕਰੋ",
+    "featureConsultDoctorDescription": "ਵੀਡੀਓ ਜਾਂ ਆਵਾਜ਼ ਰਾਹੀਂ ਇੱਕ ਡਾਕਟਰ ਨਾਲ ਜੁੜੋ।",
+    "featureHealthRecordsTitle": "ਸਿਹਤ ਰਿਕਾਰਡ",
+    "featureHealthRecordsDescription": "ਆਪਣੇ ਮੈਡੀਕਲ ਇਤਿਹਾਸ ਤੱਕ ਪਹੁੰਚ ਕਰੋ, ਭਾਵੇਂ ਔਫਲਾਈਨ ਹੋਵੇ।",
+    "featureMedicineAvailabilityTitle": "ਦਵਾਈ ਦੀ ਉਪਲਬਧਤਾ",
+    "featureMedicineAvailabilityDescription": "ਸਟਾਕ ਵਿੱਚ ਦਵਾਈਆਂ ਵਾਲੀਆਂ ਸਥਾਨਕ ਫਾਰਮੇਸੀਆਂ ਲੱਭੋ।",
+    "goTo": "ਜਾਓ",
+    "bookConsultationTitle": "ਇੱਕ ਸਲਾਹ-ਮਸ਼ਵਰਾ ਬੁੱਕ ਕਰੋ",
+    "bookConsultationDescription": "ਡਾਕਟਰਾਂ ਅਤੇ ਮਾਹਿਰਾਂ ਲਈ ਰੀਅਲ-ਟਾਈਮ ਉਪਲਬਧਤਾ।",
+    "viewAllDoctors": "ਸਾਰੇ ਡਾਕਟਰ ਵੇਖੋ"
+}

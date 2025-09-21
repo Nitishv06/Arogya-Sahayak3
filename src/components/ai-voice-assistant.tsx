@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
@@ -69,8 +70,7 @@ export function AiVoiceAssistant() {
       return;
     }
 
-    recognitionRef.current = new SpeechRecognition();
-    const recognition = recognitionRef.current;
+    const recognition = new SpeechRecognition();
     recognition.continuous = false;
     recognition.interimResults = false;
     recognition.lang = language;
@@ -89,6 +89,8 @@ export function AiVoiceAssistant() {
     recognition.onend = () => {
       setIsRecording(false);
     };
+    
+    recognitionRef.current = recognition;
 
   }, [SpeechRecognition, language]); // Rerun if SpeechRecognition or language becomes available/changes
 

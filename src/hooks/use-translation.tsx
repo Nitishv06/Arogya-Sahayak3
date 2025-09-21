@@ -1,13 +1,15 @@
+
 'use client';
 
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import en from '@/locales/en.json';
 import hi from '@/locales/hi.json';
 import te from '@/locales/te.json';
+import pa from '@/locales/pa.json';
 
-const translations: Record<string, any> = { en, hi, te };
+const translations: Record<string, any> = { en, hi, te, pa };
 
-type Language = 'en' | 'hi' | 'te';
+type Language = 'en' | 'hi' | 'te' | 'pa';
 
 interface TranslationContextType {
   language: Language;
@@ -22,7 +24,7 @@ export const TranslationProvider = ({ children }: { children: ReactNode }) => {
 
   useEffect(() => {
     const savedLanguage = localStorage.getItem('language') as Language | null;
-    if (savedLanguage && ['en', 'hi', 'te'].includes(savedLanguage)) {
+    if (savedLanguage && ['en', 'hi', 'te', 'pa'].includes(savedLanguage)) {
       setLanguage(savedLanguage);
     }
   }, []);
@@ -33,7 +35,7 @@ export const TranslationProvider = ({ children }: { children: ReactNode }) => {
   };
 
   const t = (key: string): string => {
-    return translations[language][key] || key;
+    return translations[language]?.[key] || key;
   };
 
   return (

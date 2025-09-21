@@ -1,3 +1,4 @@
+
 'use client'
 
 import {
@@ -108,6 +109,7 @@ export function AppHeader() {
           <DropdownMenuItem onSelect={() => setLanguage('en')}>English</DropdownMenuItem>
           <DropdownMenuItem onSelect={() => setLanguage('hi')}>हिन्दी (Hindi)</DropdownMenuItem>
           <DropdownMenuItem onSelect={() => setLanguage('te')}>తెలుగు (Telugu)</DropdownMenuItem>
+          <DropdownMenuItem onSelect={() => setLanguage('pa')}>ਪੰਜਾਬੀ (Punjabi)</DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
 
