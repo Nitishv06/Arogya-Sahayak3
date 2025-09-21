@@ -11,8 +11,9 @@ import {
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { Bot, Loader2, Send, Mic, User } from 'lucide-react';
+import { Bot, Loader2, Send, Mic, User, MicOff } from 'lucide-react';
 import { getAssistantResponse } from './ai-voice-assistant/actions';
+import { cn } from '@/lib/utils';
 
 interface Message {
   role: 'user' | 'assistant';
@@ -24,7 +25,16 @@ export function AiVoiceAssistant() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  const [isRecording, setIsRecording] = useState(false);
+  
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const recognitionRef = useRef<any>(null);
+  const scrollAreaRef = useRef<HTMLDivElement>(null);
+  
+  const SpeechRecognition =
+    typeof window !== 'undefined'
+      ? (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition
+      : null;
 
   useEffect(() => {
     // Pre-create the audio element
@@ -33,17 +43,53 @@ export function AiVoiceAssistant() {
     }
   }, []);
 
-  const handleSendMessage = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!input.trim() || isLoading) return;
+  // Scroll to bottom when messages change
+  useEffect(() => {
+    if (scrollAreaRef.current) {
+      scrollAreaRef.current.scrollTo({ top: scrollAreaRef.current.scrollHeight, behavior: 'smooth' });
+    }
+  }, [messages, isLoading]);
 
-    const userMessage: Message = { role: 'user', content: input };
+  // Setup Speech Recognition
+  useEffect(() => {
+    if (!SpeechRecognition) {
+      console.warn("Speech recognition not supported in this browser.");
+      return;
+    }
+
+    recognitionRef.current = new SpeechRecognition();
+    const recognition = recognitionRef.current;
+    recognition.continuous = false;
+    recognition.interimResults = false;
+    recognition.lang = 'en-US';
+
+    recognition.onresult = (event: any) => {
+      const transcript = event.results[0][0].transcript;
+      setInput(transcript);
+      handleSendMessage(transcript);
+    };
+
+    recognition.onerror = (event: any) => {
+      console.error("Speech recognition error:", event.error);
+      setIsRecording(false);
+    };
+
+    recognition.onend = () => {
+      setIsRecording(false);
+    };
+
+  }, [SpeechRecognition]); // Rerun if SpeechRecognition becomes available
+
+  const handleSendMessage = async (text: string) => {
+    if (!text.trim() || isLoading) return;
+
+    const userMessage: Message = { role: 'user', content: text };
     setMessages((prev) => [...prev, userMessage]);
     setInput('');
     setIsLoading(true);
 
     try {
-      const result = await getAssistantResponse(input);
+      const result = await getAssistantResponse(text);
       if (result) {
         const assistantMessage: Message = {
           role: 'assistant',
@@ -68,6 +114,22 @@ export function AiVoiceAssistant() {
     }
   };
 
+  const handleFormSubmit = (e: React.FormEvent) => {
+      e.preventDefault();
+      handleSendMessage(input);
+  }
+
+  const toggleRecording = () => {
+    if (!recognitionRef.current) return;
+
+    if (isRecording) {
+      recognitionRef.current.stop();
+    } else {
+      recognitionRef.current.start();
+    }
+    setIsRecording(!isRecording);
+  };
+
   return (
     <>
       <Button
@@ -84,7 +146,7 @@ export function AiVoiceAssistant() {
           <DialogHeader>
             <DialogTitle>AI Voice Assistant</DialogTitle>
           </DialogHeader>
-          <ScrollArea className="flex-1 p-4 border rounded-lg bg-muted/20">
+          <ScrollArea className="flex-1 p-4 border rounded-lg bg-muted/20" ref={scrollAreaRef}>
             <div className="space-y-4">
               {messages.map((message, index) => (
                 <div
@@ -127,15 +189,15 @@ export function AiVoiceAssistant() {
             </div>
           </ScrollArea>
           <DialogFooter>
-            <form onSubmit={handleSendMessage} className="flex w-full gap-2">
+            <form onSubmit={handleFormSubmit} className="flex w-full gap-2">
               <Input
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                placeholder="Ask me anything..."
-                disabled={isLoading}
+                placeholder={isRecording ? "Listening..." : "Ask me anything..."}
+                disabled={isLoading || isRecording}
               />
-               <Button type="button" variant="outline" size="icon" disabled={isLoading}>
-                <Mic className="h-5 w-5" />
+               <Button type="button" variant="outline" size="icon" disabled={isLoading || !SpeechRecognition} onClick={toggleRecording} className={cn(isRecording && "bg-destructive text-destructive-foreground")}>
+                {isRecording ? <MicOff className="h-5 w-5" /> : <Mic className="h-5 w-5" />}
                 <span className="sr-only">Use Microphone</span>
               </Button>
               <Button type="submit" size="icon" disabled={isLoading || !input.trim()}>
