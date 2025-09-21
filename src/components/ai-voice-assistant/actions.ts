@@ -2,23 +2,32 @@
 
 import { ai } from '@/ai/genkit';
 import { textToSpeech } from '@/ai/flows/tts-flow';
+import { z } from 'zod';
+
+const ConversationalInputSchema = z.object({
+    query: z.string(),
+    language: z.string(),
+});
 
 const conversationalPrompt = ai.definePrompt({
     name: 'conversationalPrompt',
-    prompt: `You are a helpful AI assistant for the Arogya Sahayak app. Be concise and friendly. Respond in the user's language.
-
+    input: { schema: ConversationalInputSchema },
+    prompt: `You are a helpful AI assistant for the Arogya Sahayak app. Be concise and friendly.
+    
+    Respond in the language with this language code: {{{language}}}.
+    
     User query: {{{query}}}
     `,
 });
 
 
-export async function getAssistantResponse(query: string) {
+export async function getAssistantResponse(query: string, language: string) {
     if (!query) {
         return null;
     }
 
     try {
-        const llmResponse = await conversationalPrompt({ query });
+        const llmResponse = await conversationalPrompt({ query, language });
         const responseText = llmResponse.text;
 
         if (!responseText) {

@@ -11,14 +11,25 @@ import {
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { Bot, Loader2, Send, Mic, User, MicOff } from 'lucide-react';
+import { Bot, Loader2, Send, Mic, User, MicOff, Languages } from 'lucide-react';
 import { getAssistantResponse } from './ai-voice-assistant/actions';
 import { cn } from '@/lib/utils';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Label } from '@/components/ui/label';
 
 interface Message {
   role: 'user' | 'assistant';
   content: string;
 }
+
+const supportedLanguages = [
+    { code: 'en-US', name: 'English' },
+    { code: 'hi-IN', name: 'Hindi' },
+    { code: 'te-IN', name: 'Telugu' },
+    { code: 'pa-IN', name: 'Punjabi' },
+    { code: 'ta-IN', name: 'Tamil' },
+    { code: 'mr-IN', name: 'Marathi' },
+];
 
 export function AiVoiceAssistant() {
   const [isOpen, setIsOpen] = useState(false);
@@ -26,6 +37,7 @@ export function AiVoiceAssistant() {
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [isRecording, setIsRecording] = useState(false);
+  const [language, setLanguage] = useState('en-US');
   
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const recognitionRef = useRef<any>(null);
@@ -61,7 +73,7 @@ export function AiVoiceAssistant() {
     const recognition = recognitionRef.current;
     recognition.continuous = false;
     recognition.interimResults = false;
-    recognition.lang = 'en-US';
+    recognition.lang = language;
 
     recognition.onresult = (event: any) => {
       const transcript = event.results[0][0].transcript;
@@ -78,7 +90,7 @@ export function AiVoiceAssistant() {
       setIsRecording(false);
     };
 
-  }, [SpeechRecognition]); // Rerun if SpeechRecognition becomes available
+  }, [SpeechRecognition, language]); // Rerun if SpeechRecognition or language becomes available/changes
 
   const handleSendMessage = async (text: string) => {
     if (!text.trim() || isLoading) return;
@@ -89,7 +101,7 @@ export function AiVoiceAssistant() {
     setIsLoading(true);
 
     try {
-      const result = await getAssistantResponse(text);
+      const result = await getAssistantResponse(text, language);
       if (result) {
         const assistantMessage: Message = {
           role: 'assistant',
@@ -142,10 +154,28 @@ export function AiVoiceAssistant() {
       </Button>
 
       <Dialog open={isOpen} onOpenChange={setIsOpen}>
-        <DialogContent className="sm:max-w-[425px] flex flex-col h-[70vh]">
+        <DialogContent className="sm:max-w-md flex flex-col h-[70vh]">
           <DialogHeader>
             <DialogTitle>AI Voice Assistant</DialogTitle>
           </DialogHeader>
+
+            <div className="grid grid-cols-5 items-center gap-4">
+                <Label htmlFor="language" className="text-right col-span-1">
+                    <Languages className='h-5 w-5 inline-block'/>
+                </Label>
+                <Select value={language} onValueChange={setLanguage}>
+                    <SelectTrigger className="w-full col-span-4">
+                        <SelectValue placeholder="Select language" />
+                    </SelectTrigger>
+                    <SelectContent>
+                        {supportedLanguages.map(lang => (
+                             <SelectItem key={lang.code} value={lang.code}>{lang.name}</SelectItem>
+                        ))}
+                    </SelectContent>
+                </Select>
+            </div>
+
+
           <ScrollArea className="flex-1 p-4 border rounded-lg bg-muted/20" ref={scrollAreaRef}>
             <div className="space-y-4">
               {messages.map((message, index) => (
