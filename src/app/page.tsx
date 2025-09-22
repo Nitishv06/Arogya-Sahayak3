@@ -5,9 +5,18 @@ import Link from 'next/link';
 import Image from 'next/image';
 import ShakaLogo from './ShakaLogo.png';
 import { useTranslation } from '@/hooks/use-translation';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import { Languages } from 'lucide-react';
 
 export default function Home() {
-  const { t } = useTranslation();
+  const { t, setLanguage } = useTranslation();
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -21,7 +30,23 @@ export default function Home() {
                 data-ai-hint="logo lettering"
             />
         </Link>
-        <nav>
+        <nav className="flex items-center gap-2">
+           <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="ghost" size="icon">
+                <Languages className="h-5 w-5" />
+                <span className="sr-only">Change language</span>
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuLabel>Select Language</DropdownMenuLabel>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem onSelect={() => setLanguage('en')}>English</DropdownMenuItem>
+              <DropdownMenuItem onSelect={() => setLanguage('hi')}>हिन्दी (Hindi)</DropdownMenuItem>
+              <DropdownMenuItem onSelect={() => setLanguage('te')}>తెలుగు (Telugu)</DropdownMenuItem>
+              <DropdownMenuItem onSelect={() => setLanguage('pa')}>ਪੰਜਾਬੀ (Punjabi)</DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
           <Button asChild variant="ghost">
             <Link href="/login">{t('login')}</Link>
           </Button>
